@@ -332,6 +332,12 @@
 	:scope.sf-main[data-app='hermes'] > [data-role^='omp.assistant'] > .sf-md::after {
 		content: 'hermes';
 	}
+	:scope.sf-main[data-app='pig'] > [data-role^='omp.assistant'] > .sf-md::before {
+		content: 'P';
+	}
+	:scope.sf-main[data-app='pig'] > [data-role^='omp.assistant'] > .sf-md::after {
+		content: 'pig';
+	}
 	:scope.sf-main > [data-role='omp.assistant.rewound'] > .sf-md::before {
 		color: var(--t3);
 		background: var(--fill-3);

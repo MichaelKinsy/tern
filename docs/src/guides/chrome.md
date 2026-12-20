@@ -344,7 +344,7 @@ that run no terminal (files, git, browser) have none. The keys:
 | `vim`, `helix`, `emacs`, `editor` | Vim and Neovim; Helix; Emacs; nano, micro, kakoune and other editors |
 | `btop`, `htop`, `top`, `monitor` | btop; htop; top; glances, k9s and other monitors, and task-manager blocks |
 | `git`, `lazygit` | git, gh, tig and git blocks; lazygit, gitui |
-| `claude`, `codex`, `omp`, `hermes`, `gemini`, `copilot`, `cursor-agent`, `opencode`, `agent` | Coding agents; `agent` for the rest (aider, amp, goose) |
+| `claude`, `codex`, `omp`, `hermes`, `pig`, `gemini`, `copilot`, `cursor-agent`, `opencode`, `agent` | Coding agents; `agent` for the rest (aider, amp, goose) |
 | `cargo`, `node`, `bun`, `deno`, `python`, `ruby`, `java`, `go`, `lua`, `php`, `elixir`, `haskell`, `swift`, `zig`, `julia` | Languages, runtimes and their tools (`node` covers npm, pnpm, vite; `python` covers pip, uv and notebook blocks) |
 | `docker`, `kubernetes`, `terraform`, `nix`, `packages` | Containers, clusters, infrastructure, Nix, system package managers |
 | `tmux`, `make`, `build`, `ssh`, `pager`, `database` | Multiplexers; make and just; other builds; remote logins; pagers and man; database shells and SQLite blocks |

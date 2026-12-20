@@ -52,7 +52,7 @@ impl DoneStats {
 #[derive(Clone, Debug, Default, PartialEq, Eq)]
 pub struct Snapshot {
 	/// Machine-readable app name (`omp`, `claude`, `codex`, `gemini`, `hermes`,
-	/// …).
+	/// `pig`, …).
 	pub app:      String,
 	/// Canonical provider/vendor key (`anthropic`, `openai`, `google`, `xai`,
 	/// `deepseek`, `mistral`, `meta`, `qwen`, or empty).
@@ -745,6 +745,9 @@ fn normalize_app(raw: &str) -> String {
 		String::from("gemini")
 	} else if lower.contains("hermes") {
 		String::from("hermes")
+	} else if lower == "pig" || lower == "pig-tern" {
+		// The whole name: `pigz` and "pigeon" hold it too.
+		String::from("pig")
 	} else if lower.contains("opencode") {
 		String::from("opencode")
 	} else if lower.contains("cursor") {
@@ -765,7 +768,7 @@ fn infer_app(program: &str, title: &str) -> String {
 	let app = normalize_app(base);
 	if matches!(
 		app.as_str(),
-		"omp" | "claude" | "codex" | "gemini" | "hermes" | "opencode" | "cursor" | "copilot"
+		"omp" | "claude" | "codex" | "gemini" | "hermes" | "pig" | "opencode" | "cursor" | "copilot"
 	) {
 		return app;
 	}

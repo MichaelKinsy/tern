@@ -1246,11 +1246,11 @@ impl Pane {
 	}
 
 	/// Whether it is an agent, however it started: an agent block (it runs
-	/// [`Pane::command`]), or a shell running omp or Hermes now, typed at its
-	/// prompt by the user or Carly. They are known by their surface `hello` or
-	/// the running command line, never by a title that may outlive it. Agents
-	/// wear the Agent chip, and Carly prompts them through `cx.agents` (both
-	/// speak omp's chat vocabulary and the TSP `send` feature), as is any
+	/// [`Pane::command`]), or a shell running omp, Hermes or PiG now, typed at
+	/// its prompt by the user or Carly. They are known by their surface `hello`
+	/// or the running command line, never by a title that may outlive it. Agents
+	/// wear the Agent chip, and Carly prompts them through `cx.agents` (their
+	/// surfaces are chats that take the TSP `send` feature), as is any
 	/// program whose live surface is a chat. A plugin block is one exactly
 	/// while its live surface is a chat. A sleeping pane that ran omp stays
 	/// one whether or not the window holds its terminal.
@@ -1302,7 +1302,7 @@ impl Pane {
 	}
 
 	/// Whether a chat agent is starting in it: an agent block, or a command
-	/// line running omp or Hermes ([`program::Program::launches_chat`]),
+	/// line running omp, Hermes or PiG ([`program::Program::launches_chat`]),
 	/// whose program is alive, shows no surface yet and draws no frames in
 	/// the cells either: one drawing them (omp's terminal interface) reads
 	/// its keys from the pty and never shows the surface that would end the

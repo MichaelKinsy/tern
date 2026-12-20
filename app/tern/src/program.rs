@@ -69,6 +69,8 @@ pub enum Program {
 	Omp,
 	/// Hermes Agent (its Tern frontend says `hello` as `hermes`).
 	Hermes,
+	/// PiG (its Tern frontend, pig-tern, says `hello` as `pig`).
+	Pig,
 	/// Gemini CLI.
 	Gemini,
 	/// GitHub Copilot CLI.
@@ -247,10 +249,10 @@ impl Program {
 		named
 	}
 
-	/// An agent whose surface speaks omp's chat vocabulary, so Tern can read
-	/// its transcript and prompt it (`cx.agents`): omp and Hermes.
+	/// An agent with a Tern frontend that draws its chat as a surface, so
+	/// Tern can prompt it (`cx.agents`): omp, Hermes and PiG.
 	pub const fn is_chat_agent(self) -> bool {
-		matches!(self, Self::Omp | Self::Hermes)
+		matches!(self, Self::Omp | Self::Hermes | Self::Pig)
 	}
 
 	/// Its full-color app icon (`tile-*`): an app's own, else its family's;
@@ -272,6 +274,7 @@ impl Program {
 			Self::Codex => Icon::TileCodex,
 			Self::Omp => Icon::TileOmp,
 			Self::Hermes => Icon::TileHermes,
+			Self::Pig => Icon::TilePig,
 			Self::Gemini => Icon::TileGemini,
 			Self::Copilot => Icon::TileCopilot,
 			Self::CursorAgent => Icon::TileCursorAgent,
@@ -331,6 +334,7 @@ impl Program {
 			Self::Codex => Icon::AppCodex,
 			Self::Omp => Icon::AppOmp,
 			Self::Hermes => Icon::AppHermes,
+			Self::Pig => Icon::AppPig,
 			Self::Gemini => Icon::MiGeminiAi,
 			Self::Copilot => Icon::MiCopilot,
 			Self::CursorAgent => Icon::MiCursor,
@@ -369,8 +373,8 @@ impl Program {
 		}
 	}
 
-	/// Whether command line `line` starts a chat agent's chat (omp, Hermes):
-	/// the agent alone or with a flag first (`omp -c`), never a subcommand
+	/// Whether command line `line` starts a chat agent's chat (omp, Hermes,
+	/// PiG): the agent alone or with a flag first (`omp -c`), never a subcommand
 	/// (`omp commit`) that may read its input without ever drawing a surface.
 	pub fn launches_chat(line: &str) -> bool {
 		let words = words(line);
@@ -419,6 +423,7 @@ impl Program {
 			"codex" => Self::Codex,
 			"omp" => Self::Omp,
 			"hermes" => Self::Hermes,
+			"pig" | "pig-tern" => Self::Pig,
 			"gemini" => Self::Gemini,
 			"copilot" => Self::Copilot,
 			"cursor-agent" => Self::CursorAgent,
@@ -497,6 +502,7 @@ impl Program {
 			Self::Codex => "Codex",
 			Self::Omp => "omp",
 			Self::Hermes => "Hermes",
+			Self::Pig => "PiG",
 			Self::Gemini => "Gemini CLI",
 			Self::Copilot => "Copilot",
 			Self::CursorAgent => "Cursor Agent",
@@ -558,6 +564,7 @@ impl Program {
 			Self::Codex => "codex",
 			Self::Omp => "omp",
 			Self::Hermes => "hermes",
+			Self::Pig => "pig",
 			Self::Gemini => "gemini",
 			Self::Copilot => "copilot",
 			Self::CursorAgent => "cursor-agent",
@@ -739,6 +746,9 @@ mod tests {
 		assert!(Program::launches_chat("omp"));
 		assert!(Program::launches_chat("HOME=/tmp ~/.bun/bin/omp --no-session"));
 		assert!(Program::launches_chat("hermes -c"));
+		assert!(Program::launches_chat("pig --continue"));
+		assert!(Program::launches_chat("./pig-tern"));
+		assert!(!Program::launches_chat("pig piglet build"), "a subcommand");
 		assert!(!Program::launches_chat("omp commit"), "a subcommand");
 		assert!(!Program::launches_chat("claude"), "no surface to wait for");
 		assert!(!Program::launches_chat(""));
@@ -764,6 +774,8 @@ mod tests {
 		assert_eq!(Program::of_line("iex -S mix"), Program::Elixir);
 		assert_eq!(Program::of_line("tofu plan"), Program::Terraform);
 		assert_eq!(Program::of_line("/bin/csh"), Program::Shell);
+		assert_eq!(Program::of_line("~/.local/bin/pig -c"), Program::Pig);
+		assert_eq!(Program::of_line("pigz -9 big.tar"), Program::Other);
 	}
 
 	/// A plugin's icon beats the setting's, which beats the program's own;

@@ -1,4 +1,4 @@
-//! What the pet hears of one window's agent panes: omp (and Hermes)
+//! What the pet hears of one window's agent panes: omp (and Hermes, PiG)
 //! sessions, read from what Tern already knows of them, with no hooks.
 //!
 //! Each sync after the window rendered while the pet is out, [`Watch::look`]
@@ -542,7 +542,7 @@ fn name(pane: &Pane) -> String {
 	match Program::of(pane) {
 		Program::Hermes => "Hermes",
 		Program::Omp => "omp",
-		program @ (Program::Claude | Program::Codex) => program.label(),
+		program @ (Program::Claude | Program::Codex | Program::Pig) => program.label(),
 		_ => return tr!("widgets.clawdi_watch.your_agent").into_owned(),
 	}
 	.to_owned()

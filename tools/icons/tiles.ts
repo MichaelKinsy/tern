@@ -315,6 +315,20 @@ const TILES: Record<string, Tile> = {
          `<path d="M38.5 28c0 4.5-13 4-13 9s13 4.5 13 9M25.5 28c0 4.5 13 4 13 9s-13 4.5-13 9" stroke="#1b1b33" stroke-width="3.2" ${ROUND}/>`,
       shade: '#7a4d00',
    },
+   // PiG's mark, a pig's head in pixels, on a 14 by 12 grid.
+   pig: {
+      bg: ['#e4f7ef', '#aedfcc'],
+      art: '<path transform="translate(11 14) scale(3)" d="M2 0h4v2h2V0h4v2h1v1h1v7h-1v1h-1v1H2v-1H1v-1H0V3h1V2h1z" fill="#19161d"/>',
+      over:
+         '<g transform="translate(11 14) scale(3)">' +
+         '<path d="M3 1h2v1h4V1h2v1h1v1h1v7h-1v1H2v-1H1V3h1V2h1z" fill="#4aa583"/>' +
+         '<path d="M4 3h1v1H4zM9 3h1v1H9z" fill="#68bf9f"/>' +
+         '<path d="M2 6h2v1H2zM10 6h2v1h-2z" fill="#84debc"/>' +
+         '<path d="M5 6h4v1h1v1H9v1H5V8H4V7h1z" fill="#33795e"/>' +
+         '<path d="M3 4h2v2H3zM9 4h2v2H9z" fill="#fff"/>' +
+         '<path d="M4 5h1v1H4zM9 5h1v1H9zM5 7h1v1H5zM8 7h1v1H8z" fill="#19161d"/></g>',
+      shade: '#0f4a36',
+   },
    agent: {
       bg: ['#2d2750', '#0b0916'],
       defs: linear(

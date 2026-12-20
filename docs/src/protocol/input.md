@@ -166,7 +166,7 @@ surface goes away. A Tern without typeahead ignores the prop: keys reach the
 pty as they are typed.
 
 Before any field exists, Tern holds typing itself for a chat agent it sees
-starting (an agent block, or `omp` or `hermes` run alone or with flags
+starting (an agent block, or `omp`, `hermes` or `pig` run alone or with flags
 first) until the program shows a surface, drawing the text at the terminal
 cursor. A program that begins a synchronized update (`CSI ? 2026 h`), or
 prints text before it sends its `hello`, draws in the cells instead, so Tern

@@ -1093,6 +1093,8 @@ pub(super) fn restartable(line: &str) -> bool {
 		| Program::Monitor
 		| Program::Lazygit
 		| Program::Pager => true,
+		// Not its subcommands: `pig piglet build` builds, `pig install` installs.
+		Program::Pig => Program::launches_chat(line),
 		// Not the GUI editors' launchers, which open windows of their own.
 		Program::Editor => !matches!(name.as_str(), "zed" | "code" | "cursor" | "subl" | "windsurf"),
 		// Not emacsclient, which may open a frame of the server's.
@@ -2554,6 +2556,7 @@ mod tests {
 			"less log.txt",
 			"gemini",
 			"emacs -nw notes.org",
+			"pig --continue",
 		] {
 			assert!(restartable(line) || line.starts_with("tern acp"), "{line:?}");
 			// An agent pane whose chat reported no session runs it again.
@@ -2578,6 +2581,7 @@ mod tests {
 			"less x > y",
 			"claude\nmake",
 			"ssh host",
+			"pig piglet build piglet.yaml",
 		] {
 			assert!(!restartable(line), "{line:?}");
 			assert_eq!(rerun("/bin/zsh", &own(&["-l", "-c", line])), None, "{line:?}");

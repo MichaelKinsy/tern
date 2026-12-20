@@ -39,6 +39,7 @@ const ALIASES: &[(&str, Icon)] = &[
 	("time", Icon::Clock),
 	("omp", Icon::AppOmp),
 	("hermes", Icon::AppHermes),
+	("pig", Icon::AppPig),
 	("claude", Icon::AppClaude),
 	("codex", Icon::AppCodex),
 	("agents", Icon::User),
