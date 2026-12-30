@@ -15,6 +15,8 @@
 
 pub mod audio;
 pub mod error;
+#[cfg(not(target_arch = "wasm32"))]
+mod ffmpeg;
 pub mod source;
 #[cfg(test)]
 mod test_support;
@@ -23,5 +25,7 @@ pub mod video;
 
 pub use audio::{AudioInfo, AudioMetadata, AudioPlayer, AudioState, extract_waveform, probe_audio};
 pub use error::{AvError, Result};
+#[cfg(not(target_arch = "wasm32"))]
+pub use ffmpeg::set_login_path;
 pub use source::MediaSource;
 pub use video::{VideoFrame, VideoInfo, VideoPlayer, VideoState};

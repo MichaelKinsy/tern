@@ -210,6 +210,10 @@ fn main() -> ExitCode {
 		stencil_login::env::shell_path,
 		stencil_login::env::fallback_path,
 	);
+	// Video playback and thumbnails look up optional `ffmpeg`/`ffprobe` on the
+	// login shell's `PATH` too.
+	#[cfg(all(unix, hosts))]
+	stencil_av::set_login_path(stencil_login::env::shell_path, stencil_login::env::fallback_path);
 	// Plugins' and Carly's programs (`tern.process`) start on the login
 	// shell's `PATH` too.
 	#[cfg(all(unix, hosts))]
